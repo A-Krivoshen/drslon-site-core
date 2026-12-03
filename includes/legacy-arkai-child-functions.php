@@ -378,6 +378,9 @@ if ( function_exists( 'tsf' ) ) {
 			}
 
 			$tool_descriptions = array(
+				'kalkulyator-rko-dlya-ip'         => 'Калькулятор РКО для ИП: абонентка, платежи и перевод себе на карту по официальным тарифам банков.',
+				'proverka-sayta-pered-pereezdom'  => 'Проверка сайта перед переездом: DNS, TTL, сертификат, редиректы, HTTP/2 и сжатие.',
+				'proverka-wordpress-na-uyazvimosti' => 'Какие версия, темы и плагины WordPress видны снаружи и какие известные дыры к ним относятся.',
 				'generator-crontab'               => 'Генератор crontab: выберите минуты, часы, дни и месяцы и скопируйте готовую строку расписания.',
 				'kalkulyator-setevyh-masok'       => 'Калькулятор масок подсети: сеть, broadcast, число хостов и диапазон адресов по IP и CIDR.',
 				'konverter-punycode-dlya-domena'  => 'Конвертер Punycode: перевод домена между обычной записью и xn-- для кириллических имён.',
@@ -386,7 +389,7 @@ if ( function_exists( 'tsf' ) ) {
 				'oferta'                          => 'Публичная оферта ИП Кривошеин Алексей Сергеевич на информационно-консультационные услуги.',
 				'resume'                          => 'Резюме Алексея Кривошеина: WordPress, Flask, Linux и DevOps, SEO и боты MAX.',
 				'contacts'                        => 'Контакты ИП Кривошеин Алексей Сергеевич: телефон, почта, Telegram и MAX.',
-				'servisy'                         => 'Онлайн-сервисы: RAG по блогу, домены, скорость, Punycode, маски сети и crontab.',
+				'servisy'                         => 'Онлайн-сервисы: калькулятор РКО для ИП, проверка сайта перед переездом и уязвимости WordPress.',
 				'kastomazitsiya-html-css-php'     => 'Доработка HTML, CSS и PHP на существующем сайте: правки шаблона, стилей и серверной логики.',
 			);
 			if ( isset( $tool_descriptions[ $post->post_name ] ) ) {
@@ -801,7 +804,7 @@ add_action( 'template_redirect', function () {
 	$req = trim( (string) parse_url( $request_uri, PHP_URL_PATH ), '/' );
 
 	if ( $req === 'kalkulyator-setevyh-masok-ip' ) {
-		wp_redirect( home_url( '/kalkulyator-setevyh-masok/' ), 301 );
+		wp_redirect( home_url( '/servisy/' ), 301 );
 		exit;
 	}
 } );

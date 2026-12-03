@@ -1,0 +1,182 @@
+.krv-tools {
+  --krv-tools-gap: 14px;
+}
+
+.krv-tools__lead,
+.krv-tools__assume,
+.krv-tools__note {
+  margin: 0 0 18px;
+  color: var(--krv-sp-muted, #5b6472);
+}
+
+.krv-tools__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--krv-tools-gap);
+  margin: 0 0 16px;
+}
+
+.krv-tools__form--one {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+}
+
+.krv-tools label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: var(--krv-sp-text, #111827);
+}
+
+.krv-tools input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--krv-sp-line, #e7ecf5);
+  border-radius: 12px;
+  background: var(--krv-sp-surface, #fff);
+  color: var(--krv-sp-text, #111827);
+  font: inherit;
+  font-size: 16px;
+}
+
+.krv-tools__check {
+  flex-direction: row;
+  align-items: center;
+  grid-column: 1 / -1;
+}
+
+.krv-tools__check input {
+  min-height: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.krv-tools button,
+.krv-tools__btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--krv-sp-accent, #315fe8);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.krv-rko__out,
+.krv-check__out {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 20px;
+}
+
+.krv-rko__row,
+.krv-check__list li,
+.krv-check__findings article,
+.krv-tools__faq details,
+.krv-tools__cta {
+  padding: 14px 16px;
+  border: 1px solid var(--krv-sp-line, #e7ecf5);
+  border-radius: 14px;
+  background: var(--krv-sp-surface, #fff);
+  color: var(--krv-sp-text, #111827);
+}
+
+.krv-rko__row.is-best {
+  border-color: var(--krv-sp-accent, #315fe8);
+  box-shadow: inset 3px 0 0 var(--krv-sp-accent, #315fe8);
+}
+
+.krv-rko__row.is-skip {
+  opacity: 0.72;
+}
+
+.krv-rko__row header,
+.krv-tools__cta p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.krv-rko__row h3,
+.krv-tools__faq h2,
+.krv-check__findings h3,
+.krv-check__findings h4 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.krv-rko__total {
+  margin: 0;
+  font-weight: 700;
+}
+
+.krv-rko__best,
+.krv-rko__review {
+  margin: 0 0 8px;
+  color: var(--krv-sp-accent, #315fe8);
+}
+
+.krv-rko__row ul,
+.krv-check__findings ul {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+
+.krv-rko__src,
+.krv-tools__faq p,
+.krv-check__list p {
+  margin: 0;
+}
+
+.krv-check__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.krv-check__list li.is-green { box-shadow: inset 3px 0 0 #1f8a4c; }
+.krv-check__list li.is-yellow { box-shadow: inset 3px 0 0 #b58105; }
+.krv-check__list li.is-red { box-shadow: inset 3px 0 0 #c2413a; }
+
+.krv-check__list span {
+  font-size: 0.85rem;
+  color: var(--krv-sp-muted, #5b6472);
+}
+
+.krv-check__err {
+  color: #c2413a;
+}
+
+.krv-tools__faq {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.krv-tools__faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.krv-tools__cta {
+  margin: 0 0 18px;
+}
+
+@media (max-width: 720px) {
+  .krv-tools__form,
+  .krv-tools__form--one,
+  .krv-rko__row header,
+  .krv-tools__cta p {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+}

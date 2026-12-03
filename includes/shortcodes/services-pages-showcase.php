@@ -16,6 +16,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 function krv_services_showcase_card_catalog(): array {
 	return array(
 		// by page ID
+		16528 => array(
+			'icon'        => 'rko',
+			'description' => 'Сколько в месяц съест расчётный счёт ИП: обслуживание, платежи и перевод себе.',
+		),
+		16529 => array(
+			'icon'        => 'move',
+			'description' => 'DNS, TTL, сертификат, редиректы и сжатие до смены хостинга.',
+		),
+		16530 => array(
+			'icon'        => 'shield',
+			'description' => 'Какие версия и плагины WordPress видны снаружи и какие известные дыры к ним относятся.',
+		),
 		7304 => array(
 			'icon'        => 'dns',
 			'description' => 'Проверка DNS-записей домена: A, AAAA, MX, NS, TXT и другие. Быстрый онлайн-lookup.',
@@ -76,6 +88,18 @@ function krv_services_showcase_card_catalog(): array {
 			'icon'        => 'rag',
 			'description' => 'Живое демо: GigaChat отвечает по блогу и прайсу со ссылками.',
 		),
+		'kalkulyator-rko-dlya-ip'      => array(
+			'icon'        => 'rko',
+			'description' => 'Сколько в месяц съест расчётный счёт ИП: обслуживание, платежи и перевод себе.',
+		),
+		'proverka-sayta-pered-pereezdom' => array(
+			'icon'        => 'move',
+			'description' => 'DNS, TTL, сертификат, редиректы и сжатие до смены хостинга.',
+		),
+		'proverka-wordpress-na-uyazvimosti' => array(
+			'icon'        => 'shield',
+			'description' => 'Какие версия и плагины WordPress видны снаружи и какие известные дыры к ним относятся.',
+		),
 	);
 }
 
@@ -119,6 +143,9 @@ function krv_services_showcase_icon_svg( string $key ): string {
 		'chat'     => '<path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"></path>',
 		'doc'      => '<path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path><path d="M14 3v5h5"></path><path d="M9 13h6"></path><path d="M9 17h6"></path>',
 		'rag'      => '<ellipse cx="12" cy="6" rx="7" ry="2.6"></ellipse><path d="M5 6v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"></path><path d="M5 10v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4"></path><path d="M5 14v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4"></path>',
+		'rko'      => '<rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8 7h8"></path><path d="M8 11h2"></path><path d="M12 11h2"></path><path d="M16 11h2"></path><path d="M8 15h2"></path><path d="M12 15h2"></path><path d="M16 15h2"></path>',
+		'move'     => '<rect x="3" y="6" width="10" height="12" rx="1.5"></rect><path d="M14 12h6"></path><path d="M17.5 9.2L21 12l-3.5 2.8"></path>',
+		'shield'   => '<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"></path><path d="M9 12l2 2 4-4"></path>',
 		'tool'     => '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-3-3 2.5-2.5z"></path>',
 	);
 
@@ -253,6 +280,18 @@ function krv_services_showcase_en_card_copy(): array {
 		'rag-demo'                      => array(
 			'title'       => 'RAG: answers from the blog',
 			'description' => 'A live demo: answers from the blog, with links. The blog is in Russian.',
+		),
+		'kalkulyator-rko-dlya-ip'       => array(
+			'title'       => 'Business account calculator',
+			'description' => 'Monthly fee, payments and a transfer to your own card, from the banks published tariffs.',
+		),
+		'proverka-sayta-pered-pereezdom' => array(
+			'title'       => 'Site move check',
+			'description' => 'DNS, TTL, certificate, redirects, HTTP/2 and compression before a hosting move.',
+		),
+		'proverka-wordpress-na-uyazvimosti' => array(
+			'title'       => 'WordPress vulnerability check',
+			'description' => 'Version, theme and plugins visible from outside, matched to known issues.',
 		),
 	);
 }
