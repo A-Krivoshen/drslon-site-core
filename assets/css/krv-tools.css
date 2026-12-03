@@ -76,6 +76,7 @@
 }
 
 .krv-rko__row,
+.krv-rko__bank,
 .krv-check__list li,
 .krv-check__findings article,
 .krv-tools__faq details,
@@ -133,6 +134,45 @@
 .krv-tools__faq p,
 .krv-check__list p {
   margin: 0;
+}
+
+.krv-rko__banks {
+  display: grid;
+  gap: 12px;
+}
+
+.krv-rko__bank h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.krv-rko__page {
+  color: var(--krv-sp-accent, #315fe8);
+}
+
+.krv-tools a.krv-rko__open {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #315fe8 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.krv-rko__actions {
+  margin: 8px 0;
+}
+
+@media (min-width: 721px) {
+  .krv-rko__banks {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
 }
 
 .krv-check__list {

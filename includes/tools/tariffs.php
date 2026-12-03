@@ -356,3 +356,43 @@ function krv_rko_tariff( string $id, string $bank, string $name, string $source,
 	}
 	return $row;
 }
+
+/**
+ * Public bank links. Alfa opens an account. The others point at official tariff pages.
+ *
+ * @return list<array{bank: string, label: string, url: string, mode: string}>
+ */
+function krv_rko_default_links(): array {
+	return array(
+		array(
+			'bank'  => 'Альфа-Банк',
+			'label' => 'Открыть счёт',
+			'url'   => 'https://krivoshein.site/alfa',
+			'mode'  => 'open',
+		),
+		array(
+			'bank'  => 'Сбер',
+			'label' => 'Тарифы Сбера',
+			'url'   => 'https://www.sberbank.ru/ru/s_m_business/sbo',
+			'mode'  => 'page',
+		),
+		array(
+			'bank'  => 'Т-Банк',
+			'label' => 'Тарифы Т-Банка',
+			'url'   => 'https://www.tbank.ru/business/account/ip/',
+			'mode'  => 'page',
+		),
+		array(
+			'bank'  => 'Точка',
+			'label' => 'Тарифы Точки',
+			'url'   => 'https://tochka.com/tariffs/ip/',
+			'mode'  => 'page',
+		),
+		array(
+			'bank'  => 'ВТБ',
+			'label' => 'Тарифы ВТБ',
+			'url'   => 'https://www.vtb.ru/malyj-biznes/otkryt-schet/pakety-uslug/prostoy-procent/',
+			'mode'  => 'page',
+		),
+	);
+}

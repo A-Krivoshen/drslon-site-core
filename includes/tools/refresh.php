@@ -21,6 +21,101 @@ function krv_rko_save_bundle( array $bundle ): void {
 	update_option( 'krv_rko_tariffs', $bundle, false );
 }
 
+/**
+ * @return array<string, string>
+ */
+function krv_rko_link_modes(): array {
+	$modes = array();
+	foreach ( krv_rko_default_links() as $row ) {
+		$modes[ $row['bank'] ] = $row['mode'];
+	}
+	return $modes;
+}
+
+function krv_rko_link_label_ok( string $label ): bool {
+	if ( $label === '' || strlen( $label ) > 80 ) {
+		return false;
+	}
+	if ( preg_match( '/реферальн|партн/ui', $label ) ) {
+		return false;
+	}
+	return true;
+}
+
+function krv_rko_link_url_ok( string $url ): bool {
+	if ( stripos( $url, 'https://' ) !== 0 || strlen( $url ) > 300 ) {
+		return false;
+	}
+	if ( preg_match( '/sber-ip|tbank-ip/i', $url ) ) {
+		return false;
+	}
+	$parts = wp_parse_url( $url );
+	if ( ! is_array( $parts ) || empty( $parts['host'] ) ) {
+		return false;
+	}
+	if ( ! empty( $parts['user'] ) || ! empty( $parts['pass'] ) ) {
+		return false;
+	}
+	$scheme = strtolower( (string) ( $parts['scheme'] ?? '' ) );
+	return $scheme === 'https';
+}
+
+/**
+ * Keep a known bank even when a stored row is unusable.
+ *
+ * @param array<int, mixed> $rows
+ * @return list<array{bank: string, label: string, url: string, mode: string}>
+ */
+function krv_rko_sanitize_links( array $rows ): array {
+	$modes = krv_rko_link_modes();
+	$by_bank = array();
+	foreach ( $rows as $row ) {
+		if ( ! is_array( $row ) ) {
+			continue;
+		}
+		$bank  = isset( $row['bank'] ) ? trim( (string) $row['bank'] ) : '';
+		$label = isset( $row['label'] ) ? trim( (string) $row['label'] ) : '';
+		$url   = isset( $row['url'] ) ? trim( (string) $row['url'] ) : '';
+		if ( ! isset( $modes[ $bank ] ) ) {
+			continue;
+		}
+		if ( ! krv_rko_link_label_ok( $label ) || ! krv_rko_link_url_ok( $url ) ) {
+			continue;
+		}
+		$by_bank[ $bank ] = array(
+			'bank'  => $bank,
+			'label' => $label,
+			'url'   => $url,
+			'mode'  => $modes[ $bank ],
+		);
+	}
+	$clean = array();
+	foreach ( krv_rko_default_links() as $fallback ) {
+		$bank    = $fallback['bank'];
+		$clean[] = isset( $by_bank[ $bank ] ) ? $by_bank[ $bank ] : $fallback;
+	}
+	return $clean;
+}
+
+/**
+ * @return list<array{bank: string, label: string, url: string, mode: string}>
+ */
+function krv_rko_links(): array {
+	$stored = get_option( 'krv_rko_bank_links' );
+	if ( ! is_array( $stored ) || $stored === array() ) {
+		$stored = krv_rko_default_links();
+		update_option( 'krv_rko_bank_links', $stored, false );
+	}
+	return krv_rko_sanitize_links( $stored );
+}
+
+/**
+ * @param array<int, mixed> $rows
+ */
+function krv_rko_save_links( array $rows ): void {
+	update_option( 'krv_rko_bank_links', krv_rko_sanitize_links( $rows ), false );
+}
+
 function krv_rko_log_line( string $level, string $message ): void {
 	$log = get_option( 'krv_rko_log', array() );
 	if ( ! is_array( $log ) ) {

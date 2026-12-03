@@ -197,7 +197,30 @@
       for (var i = 0; i < rows.length; i++) {
         if (rows[i].applies) { best = rows[i].id; break; }
       }
-      var html = '';
+      var links = bundle.links || [];
+      function findLink(bank) {
+        for (var i = 0; i < links.length; i++) {
+          if (links[i].bank === bank) return links[i];
+        }
+        return null;
+      }
+      function safeUrl(url) {
+        var value = String(url || '');
+        return /^https:\/\//i.test(value) && !/sber-ip|tbank-ip/i.test(value);
+      }
+      function linkHtml(link) {
+        if (!link || !safeUrl(link.url)) return '';
+        var open = link.mode === 'open';
+        var rel = open ? 'nofollow sponsored noopener' : 'noopener noreferrer';
+        var cls = open ? 'krv-rko__open' : 'krv-rko__page';
+        var label = link.label || (open ? 'Открыть счёт' : 'Тарифы банка');
+        return '<a class="' + cls + '" href="' + escapeAttr(link.url) + '" rel="' + rel + '" target="_blank">' + escapeHtml(label) + '</a>';
+      }
+      var html = '<div class="krv-rko__banks">';
+      links.forEach(function (link) {
+        html += '<article class="krv-rko__bank"><h3>' + escapeHtml(link.bank) + '</h3>' + linkHtml(link) + '</article>';
+      });
+      html += '</div>';
       rows.forEach(function (row) {
         var cls = 'krv-rko__row';
         if (row.id === best) cls += ' is-best';
@@ -215,7 +238,17 @@
         html += '<li>Снятие: ' + (row.cash === null ? escapeHtml(row.cash_note) : formatRub(row.cash)) + '</li>';
         html += '</ul>';
         if (row.needs_review) html += '<p class="krv-rko__review">Цифра требует проверки, на сайте оставлена прошлая.</p>';
-        html += '<p class="krv-rko__src">Проверено ' + escapeHtml(row.checked) + '. <a href="' + escapeAttr(row.source) + '" rel="noopener noreferrer">Страница банка</a></p>';
+        var link = findLink(row.bank);
+        if (link && link.mode === 'open') html += '<p class="krv-rko__actions">' + linkHtml(link) + '</p>';
+        var pageHref = row.source;
+        var pageLabel = 'Страница банка';
+        if (link && link.mode !== 'open' && safeUrl(link.url)) {
+          pageHref = link.url;
+          pageLabel = link.label || pageLabel;
+        }
+        if (safeUrl(pageHref)) {
+          html += '<p class="krv-rko__src">Проверено ' + escapeHtml(row.checked) + '. <a href="' + escapeAttr(pageHref) + '" rel="noopener noreferrer" target="_blank">' + escapeHtml(pageLabel) + '</a></p>';
+        }
         if (row.notes && row.notes.length) {
           html += '<details><summary>Как считал</summary><ul>';
           row.notes.forEach(function (note) {

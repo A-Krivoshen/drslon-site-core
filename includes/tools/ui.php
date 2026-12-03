@@ -245,8 +245,9 @@ function krv_tools_rsya(): string {
 }
 
 function krv_rko_calc_shortcode(): string {
-	$bundle = krv_rko_bundle();
-	$json   = wp_json_encode( $bundle, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+	$bundle          = krv_rko_bundle();
+	$bundle['links'] = krv_rko_links();
+	$json            = wp_json_encode( $bundle, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
 	ob_start();
 	?>
 	<div class="krv-tools krv-service-page" data-krv-rko>
@@ -381,6 +382,49 @@ add_action(
 );
 
 add_action(
+	'admin_post_krv_rko_links',
+	static function (): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( 'Недостаточно прав.' );
+		}
+		check_admin_referer( 'krv_rko_links' );
+		$raw = isset( $_POST['krv_links'] ) ? wp_unslash( $_POST['krv_links'] ) : array();
+		if ( ! is_array( $raw ) ) {
+			wp_safe_redirect( admin_url( 'tools.php?page=krv-rko&krv=links-bad' ) );
+			exit;
+		}
+		$modes = krv_rko_link_modes();
+		$clean = array();
+		foreach ( $raw as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+			$bank  = isset( $row['bank'] ) ? trim( (string) $row['bank'] ) : '';
+			$label = isset( $row['label'] ) ? trim( (string) $row['label'] ) : '';
+			$url   = isset( $row['url'] ) ? trim( (string) $row['url'] ) : '';
+			if ( ! isset( $modes[ $bank ] ) || ! krv_rko_link_label_ok( $label ) || ! krv_rko_link_url_ok( $url ) ) {
+				wp_safe_redirect( admin_url( 'tools.php?page=krv-rko&krv=links-bad' ) );
+				exit;
+			}
+			$clean[] = array(
+				'bank'  => $bank,
+				'label' => $label,
+				'url'   => $url,
+				'mode'  => $modes[ $bank ],
+			);
+		}
+		if ( count( $clean ) !== count( $modes ) ) {
+			wp_safe_redirect( admin_url( 'tools.php?page=krv-rko&krv=links-bad' ) );
+			exit;
+		}
+		krv_rko_save_links( $clean );
+		krv_rko_log_line( 'manual', 'Ссылки банков сохранены.' );
+		wp_safe_redirect( admin_url( 'tools.php?page=krv-rko&krv=links-saved' ) );
+		exit;
+	}
+);
+
+add_action(
 	'admin_post_krv_rko_save',
 	static function (): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -478,8 +522,26 @@ function krv_rko_admin_page(): void {
 		echo '<div class="updated"><p>Пустая страница не изменила цифры. Письмо запрошено.</p></div>';
 	} elseif ( $flag === 'simulate-bad' ) {
 		echo '<div class="error"><p>Симуляция тронула цифры. Набор вернул назад.</p></div>';
+	} elseif ( $flag === 'links-saved' ) {
+		echo '<div class="updated"><p>Ссылки сохранил.</p></div>';
+	} elseif ( $flag === 'links-bad' ) {
+		echo '<div class="error"><p>Ссылка не подошла. Нужен https, без коротких адресов счетов и без служебных пометок в тексте.</p></div>';
 	}
 	echo '<p>Дата пакета: ' . esc_html( (string) ( $bundle['checked'] ?? '' ) ) . '</p>';
+	echo '<h2>Ссылки банков</h2>';
+	echo '<p>У Альфы на сайте это кнопка. У остальных банков обычная ссылка на официальную страницу тарифов. Короткие адреса счетов не принимаю.</p>';
+	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+	wp_nonce_field( 'krv_rko_links' );
+	echo '<input type="hidden" name="action" value="krv_rko_links">';
+	echo '<table class="widefat striped" style="max-width:960px"><thead><tr><th>Банк</th><th>Текст</th><th>Адрес</th></tr></thead><tbody>';
+	foreach ( krv_rko_links() as $index => $link ) {
+		echo '<tr><td>' . esc_html( (string) $link['bank'] ) . '<input type="hidden" name="krv_links[' . (int) $index . '][bank]" value="' . esc_attr( (string) $link['bank'] ) . '"></td>';
+		echo '<td><input class="regular-text" type="text" name="krv_links[' . (int) $index . '][label]" value="' . esc_attr( (string) $link['label'] ) . '"></td>';
+		echo '<td><input class="large-text" type="url" name="krv_links[' . (int) $index . '][url]" value="' . esc_attr( (string) $link['url'] ) . '"></td></tr>';
+	}
+	echo '</tbody></table>';
+	submit_button( 'Сохранить ссылки' );
+	echo '</form>';
 	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 	wp_nonce_field( 'krv_rko_save' );
 	echo '<input type="hidden" name="action" value="krv_rko_save">';
