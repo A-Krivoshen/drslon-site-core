@@ -160,6 +160,30 @@
     return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
   }
 
+  function digitsOnly(value) {
+    return String(value || '').replace(/[^\d]/g, '');
+  }
+
+  function groupDigits(value) {
+    var digits = digitsOnly(value);
+    if (!digits) return '';
+    return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+
+  var marks = {
+    'Альфа-Банк': { letter: 'А', color: '#c4122f', ink: '#fff' },
+    'Сбер': { letter: 'С', color: '#0e7a32', ink: '#fff' },
+    'Т-Банк': { letter: 'Т', color: '#ffdd2d', ink: '#1a1a1a' },
+    'Точка': { letter: 'То', color: '#5b2dbe', ink: '#fff' },
+    'ВТБ': { letter: 'В', color: '#0077b6', ink: '#fff' }
+  };
+
+  var presets = {
+    freelance: { receipts: '80 000', payments: '8', self: '50 000', cash: '0' },
+    shop: { receipts: '400 000', payments: '25', self: '120 000', cash: '20 000' },
+    active: { receipts: '1 000 000', payments: '80', self: '300 000', cash: '40 000' }
+  };
+
   function render(rootEl) {
     var dataEl = rootEl.querySelector('[data-krv-rko-json]');
     if (!dataEl) return;
@@ -172,7 +196,12 @@
     var tariffs = bundle.tariffs || [];
     var form = rootEl.querySelector('form');
     var out = rootEl.querySelector('[data-krv-rko-out]');
+    var updated = rootEl.querySelector('[data-krv-rko-updated]');
+    var dock = rootEl.querySelector('[data-krv-rko-dock]');
     if (!form || !out) return;
+    if (updated && bundle.checked) {
+      updated.textContent = 'Тарифы обновлены: ' + bundle.checked;
+    }
 
     function read() {
       return {
@@ -182,6 +211,57 @@
         cash: form.cash.value,
         new_ip: form.new_ip.checked
       };
+    }
+
+    function findLink(bank) {
+      var links = bundle.links || [];
+      for (var i = 0; i < links.length; i++) {
+        if (links[i].bank === bank) return links[i];
+      }
+      return null;
+    }
+
+    function safeUrl(url) {
+      var value = String(url || '');
+      return /^https:\/\//i.test(value) && !/sber-ip|tbank-ip|alfabank\.ru/i.test(value);
+    }
+
+    function markHtml(bank) {
+      var mark = marks[bank] || { letter: String(bank || '?').slice(0, 1), color: '#315fe8', ink: '#fff' };
+      return '<span class="krv-rko__mark" style="background:' + mark.color + ';color:' + mark.ink + '">' + escapeHtml(mark.letter) + '</span>';
+    }
+
+    function linkHtml(link) {
+      if (!link || !safeUrl(link.url)) return '';
+      var open = link.mode === 'open';
+      var rel = open ? 'nofollow sponsored noopener' : 'noopener noreferrer';
+      var cls = open ? 'krv-rko__open' : 'krv-rko__page';
+      var label = link.label || (open ? 'Открыть счёт' : 'Тарифы банка');
+      return '<a class="' + cls + '" href="' + escapeAttr(link.url) + '" rel="' + rel + '" target="_blank">' + escapeHtml(label) + '</a>';
+    }
+
+    function detailsHtml(row, link) {
+      var html = '<details class="krv-rko__more"><summary>Подробнее</summary><ul>';
+      html += '<li>Обслуживание: ' + formatRub(row.monthly) + '</li>';
+      html += '<li>Платежи в другие банки: ' + formatRub(row.payments) + '</li>';
+      html += '<li>Себе на карту: ' + (row.self === null ? escapeHtml(row.self_note) : formatRub(row.self)) + '</li>';
+      html += '<li>Снятие: ' + (row.cash === null ? escapeHtml(row.cash_note) : formatRub(row.cash)) + '</li>';
+      html += '</ul>';
+      if (row.needs_review) {
+        html += '<p>Страница банка в последний раз не открылась, на сайте оставлена прошлая цифра.</p>';
+      }
+      if (row.notes && row.notes.length) {
+        html += '<ul>';
+        row.notes.forEach(function (note) {
+          html += '<li>' + escapeHtml(note) + '</li>';
+        });
+        html += '</ul>';
+      }
+      if (row.checked) {
+        html += '<p class="krv-rko__src">Проверено ' + escapeHtml(row.checked) + '.</p>';
+      }
+      html += '</details>';
+      return html;
     }
 
     function draw() {
@@ -194,78 +274,79 @@
         return at - bt;
       });
       var best = '';
+      var bestRow = null;
       for (var i = 0; i < rows.length; i++) {
-        if (rows[i].applies) { best = rows[i].id; break; }
+        if (rows[i].applies) { best = rows[i].id; bestRow = rows[i]; break; }
       }
-      var links = bundle.links || [];
-      function findLink(bank) {
-        for (var i = 0; i < links.length; i++) {
-          if (links[i].bank === bank) return links[i];
-        }
-        return null;
-      }
-      function safeUrl(url) {
-        var value = String(url || '');
-        return /^https:\/\//i.test(value) && !/sber-ip|tbank-ip/i.test(value);
-      }
-      function linkHtml(link) {
-        if (!link || !safeUrl(link.url)) return '';
-        var open = link.mode === 'open';
-        var rel = open ? 'nofollow sponsored noopener' : 'noopener noreferrer';
-        var cls = open ? 'krv-rko__open' : 'krv-rko__page';
-        var label = link.label || (open ? 'Открыть счёт' : 'Тарифы банка');
-        return '<a class="' + cls + '" href="' + escapeAttr(link.url) + '" rel="' + rel + '" target="_blank">' + escapeHtml(label) + '</a>';
-      }
-      var html = '<div class="krv-rko__banks">';
-      links.forEach(function (link) {
-        html += '<article class="krv-rko__bank"><h3>' + escapeHtml(link.bank) + '</h3>' + linkHtml(link) + '</article>';
-      });
-      html += '</div>';
+      var html = '';
       rows.forEach(function (row) {
-        var cls = 'krv-rko__row';
-        if (row.id === best) cls += ' is-best';
+        var link = findLink(row.bank);
+        var isBest = row.id === best;
+        var cls = 'krv-rko__row' + (isBest ? ' krv-rko__hero is-best' : '');
         if (!row.applies) cls += ' is-skip';
         if (row.needs_review) cls += ' is-review';
         html += '<article class="' + cls + '">';
-        html += '<header><h3>' + escapeHtml(row.bank) + ': ' + escapeHtml(row.name) + '</h3>';
-        html += '<p class="krv-rko__total">' + (row.applies ? formatRub(row.total) : 'не подходит') + '</p></header>';
-        if (row.id === best) html += '<p class="krv-rko__best">Самый дешёвый из тех, что подходят</p>';
-        if (!row.applies) html += '<p>' + escapeHtml(row.skip) + '</p>';
-        html += '<ul>';
-        html += '<li>Обслуживание: ' + formatRub(row.monthly) + '</li>';
-        html += '<li>Платежи в другие банки: ' + formatRub(row.payments) + '</li>';
-        html += '<li>Себе на карту: ' + (row.self === null ? escapeHtml(row.self_note) : formatRub(row.self)) + '</li>';
-        html += '<li>Снятие: ' + (row.cash === null ? escapeHtml(row.cash_note) : formatRub(row.cash)) + '</li>';
-        html += '</ul>';
-        if (row.needs_review) html += '<p class="krv-rko__review">Цифра требует проверки, на сайте оставлена прошлая.</p>';
-        var link = findLink(row.bank);
+        html += '<header>' + markHtml(row.bank) + '<div><p class="krv-rko__bankname">' + escapeHtml(row.bank) + '</p>';
+        html += '<h3>' + escapeHtml(row.name) + '</h3></div>';
+        if (isBest) html += '<p class="krv-rko__badge">Выгоднее всего</p>';
+        if (row.needs_review) html += '<p class="krv-rko__badge krv-rko__badge--review">Тариф уточняется</p>';
+        html += '</header>';
+        if (!row.applies) {
+          html += '<p class="krv-rko__skip">' + escapeHtml(row.skip) + '</p>';
+        } else if (isBest) {
+          html += '<p class="krv-rko__sum">' + formatRub(row.total) + '<span> в месяц</span></p>';
+          html += '<p class="krv-rko__year">' + formatRub(row.total * 12) + ' в год</p>';
+        } else {
+          var delta = row.total - bestRow.total;
+          html += '<p class="krv-rko__sum krv-rko__sum--side">' + formatRub(row.total) + '</p>';
+          html += '<p class="krv-rko__delta">+' + formatRub(delta).replace(' ₽', '') + ' ₽ к лучшему</p>';
+        }
         if (link && link.mode === 'open') html += '<p class="krv-rko__actions">' + linkHtml(link) + '</p>';
-        var pageHref = row.source;
-        var pageLabel = 'Страница банка';
-        if (link && link.mode !== 'open' && safeUrl(link.url)) {
-          pageHref = link.url;
-          pageLabel = link.label || pageLabel;
-        }
-        if (safeUrl(pageHref)) {
-          html += '<p class="krv-rko__src">Проверено ' + escapeHtml(row.checked) + '. <a href="' + escapeAttr(pageHref) + '" rel="noopener noreferrer" target="_blank">' + escapeHtml(pageLabel) + '</a></p>';
-        }
-        if (row.notes && row.notes.length) {
-          html += '<details><summary>Как считал</summary><ul>';
-          row.notes.forEach(function (note) {
-            html += '<li>' + escapeHtml(note) + '</li>';
-          });
-          html += '</ul></details>';
-        }
+        else if (link && safeUrl(link.url)) html += '<p class="krv-rko__src">' + linkHtml(link) + '</p>';
+        html += detailsHtml(row, link);
         html += '</article>';
       });
       out.innerHTML = html;
+      if (dock) {
+        if (!bestRow) {
+          dock.hidden = true;
+        } else {
+          dock.hidden = false;
+          dock.innerHTML = markHtml(bestRow.bank) + '<span><strong>' + escapeHtml(bestRow.bank) + '</strong><em>' + formatRub(bestRow.total) + ' в месяц</em></span>';
+        }
+      }
     }
 
+    ['receipts', 'payments', 'self', 'cash'].forEach(function (name) {
+      form[name].addEventListener('blur', function () {
+        form[name].value = groupDigits(form[name].value);
+        draw();
+      });
+    });
+    var presetButtons = form.querySelectorAll('[data-preset]');
+    for (var p = 0; p < presetButtons.length; p++) {
+      presetButtons[p].addEventListener('click', function () {
+        var preset = presets[this.getAttribute('data-preset')];
+        if (!preset) return;
+        form.receipts.value = preset.receipts;
+        form.payments.value = preset.payments;
+        form.self.value = preset.self;
+        form.cash.value = preset.cash;
+        for (var b = 0; b < presetButtons.length; b++) presetButtons[b].classList.remove('is-on');
+        this.classList.add('is-on');
+        draw();
+      });
+    }
     form.addEventListener('input', draw);
     form.addEventListener('change', draw);
     form.addEventListener('submit', function (event) {
       event.preventDefault();
+      ['receipts', 'payments', 'self', 'cash'].forEach(function (name) {
+        form[name].value = groupDigits(form[name].value);
+      });
       draw();
+      var hero = out.querySelector('.krv-rko__hero') || out;
+      hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     draw();
   }

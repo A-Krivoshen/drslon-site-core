@@ -244,25 +244,82 @@ function krv_tools_rsya(): string {
 	return (string) ob_get_clean();
 }
 
+/**
+ * Public copy of the bundle. Alfa transitions on the page use the account link.
+ * The stored tariff option keeps the official page for the daily check.
+ *
+ * @return array<string, mixed>
+ */
+function krv_rko_public_bundle(): array {
+	$bundle = krv_rko_bundle();
+	$links  = krv_rko_links();
+	$alfa   = '';
+	foreach ( $links as $link ) {
+		if ( ( $link['bank'] ?? '' ) === 'Альфа-Банк' && ( $link['mode'] ?? '' ) === 'open' ) {
+			$alfa = (string) $link['url'];
+		}
+	}
+	if ( $alfa !== '' && ! empty( $bundle['tariffs'] ) && is_array( $bundle['tariffs'] ) ) {
+		foreach ( $bundle['tariffs'] as $index => $tariff ) {
+			if ( ! is_array( $tariff ) || ( $tariff['bank'] ?? '' ) !== 'Альфа-Банк' ) {
+				continue;
+			}
+			$bundle['tariffs'][ $index ]['source']  = $alfa;
+			$bundle['tariffs'][ $index ]['sources'] = array( $alfa );
+		}
+	}
+	$bundle['links'] = $links;
+	return $bundle;
+}
+
 function krv_rko_calc_shortcode(): string {
-	$bundle          = krv_rko_bundle();
-	$bundle['links'] = krv_rko_links();
-	$json            = wp_json_encode( $bundle, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+	$bundle    = krv_rko_public_bundle();
+	$json      = wp_json_encode( $bundle, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+	$alfa_url  = 'https://krivoshein.site/alfa';
+	$alfa_name = 'Открыть счёт';
+	foreach ( $bundle['links'] as $link ) {
+		if ( is_array( $link ) && ( $link['bank'] ?? '' ) === 'Альфа-Банк' && ( $link['mode'] ?? '' ) === 'open' ) {
+			$alfa_url  = (string) $link['url'];
+			$alfa_name = (string) $link['label'];
+		}
+	}
 	ob_start();
 	?>
 	<div class="krv-tools krv-service-page" data-krv-rko>
 		<p class="krv-tools__lead">Прикиньте, сколько в месяц съест расчётный счёт: обслуживание, платежи в другие банки, перевод себе на карту и снятие, если ставка написана открыто. Цифры с сайтов банков. Акции первых месяцев в сумму не входят. Озон не включил: его страница тарифов снаружи не открылась. У ВТБ пакет «На старте» тоже не включил: рядом написано и «бесплатно», и 490 ₽ при обороте меньше 50 000 ₽, одну формулу из этого не собрать.</p>
-		<form class="krv-tools__form">
-			<label>Поступления на счёт в месяц, ₽ <input name="receipts" inputmode="decimal" value="40000"></label>
-			<label>Исходящих платежей <input name="payments" inputmode="numeric" value="5"></label>
-			<label>Переводы себе на карту, ₽ <input name="self" inputmode="decimal" value="0"></label>
-			<label>Снятие наличных, ₽ <input name="cash" inputmode="decimal" value="0"></label>
+		<form class="krv-rko__form">
+			<div class="krv-rko__presets" role="group" aria-label="Готовые примеры">
+				<button type="button" data-preset="freelance">Фрилансер</button>
+				<button type="button" data-preset="shop">Маленький магазин</button>
+				<button type="button" data-preset="active">Активный ИП</button>
+			</div>
+			<label>Поступления за месяц
+				<span class="krv-rko__field"><input name="receipts" inputmode="numeric" autocomplete="off" value="80 000"><span>₽</span></span>
+			</label>
+			<label>Исходящие платежи
+				<span class="krv-rko__field"><input name="payments" inputmode="numeric" autocomplete="off" value="8"><span>шт.</span></span>
+			</label>
+			<label>Перевод себе на карту
+				<span class="krv-rko__field"><input name="self" inputmode="numeric" autocomplete="off" value="50 000"><span>₽</span></span>
+			</label>
+			<label>Снятие наличных
+				<span class="krv-rko__field"><input name="cash" inputmode="numeric" autocomplete="off" value="0"><span>₽</span></span>
+			</label>
 			<label class="krv-tools__check"><input type="checkbox" name="new_ip"> ИП открыто меньше 90 дней</label>
 			<button type="submit">Посчитать</button>
 		</form>
 		<p class="krv-tools__assume">Исходящие считаю как платежи в другой банк: так обычно дороже. Перевод себе, если банк делит ставки, беру по внутреннему тарифу. Снятие добавляю только там, где ставка есть в открытом описании. Цифры никуда не отправляются, счёт идёт в браузере.</p>
+		<p class="krv-rko__updated" data-krv-rko-updated></p>
 		<div class="krv-rko__out" data-krv-rko-out></div>
-		<p class="krv-tools__note">Тарифы на дату сверки, перед открытием счёта проверьте страницу банка. Как это устроено на практике: <a href="https://krivoshein.site/sberbiznes-praym-s-1-oktyabrya-0-tolko-pri-postupleniyah-vyshe-50-tysyach/">СберБизнес Прайм и порог 50 000 ₽</a>, <a href="https://krivoshein.site/alfa-bank-schet-ip/">счёт ИП в Альфе</a>.</p>
+		<article class="krv-rko__bank">
+			<span class="krv-rko__mark" style="background:#c4122f;color:#fff">А</span>
+			<div>
+				<h3>Альфа-Банк</h3>
+				<a class="krv-rko__open" href="<?php echo esc_url( $alfa_url ); ?>" rel="nofollow sponsored noopener" target="_blank"><?php echo esc_html( $alfa_name ); ?></a>
+			</div>
+		</article>
+		<p class="krv-tools__note">Перед открытием счёта сверьте тариф у банка. Как устроен порог на практике: <a href="https://krivoshein.site/sberbiznes-praym-s-1-oktyabrya-0-tolko-pri-postupleniyah-vyshe-50-tysyach/">СберБизнес Прайм и порог 50 000 ₽</a>. <a href="https://krivoshein.site/alfa-bank-schet-ip/">Подробнее</a>.</p>
+		<div class="krv-rko__dock" data-krv-rko-dock hidden></div>
 		<script type="application/json" data-krv-rko-json><?php echo $json; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON_HEX_* escapes HTML. ?></script>
 		<?php echo krv_tools_faq( krv_rko_faq() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php echo krv_tools_cta( 'Если тариф на бумаге и в выписке не сходятся, напишите. Разберу условия и скажу, что менять.', 'https://krivoshein.site/ceny/', 'Цены', 'https://krivoshein.site/contacts/', 'Написать' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -350,7 +407,7 @@ function krv_rko_faq(): array {
 		array( 'Почему сумма не сходится с калькулятором банка?', 'Я считаю исходящие как платежи в другой банк и перевод себе по внутренней ставке, если банк их делит. Снятие добавляю только там, где ставка написана открыто.' ),
 		array( 'Откуда цифры?', 'Под каждым тарифом ссылка на страницу банка и дата сверки. Чего на странице не было, того в списке нет.' ),
 		array( 'Что с акциями?', 'Первый месяц за ноль и скидка новичкам в расчёт не входят. Иначе цифра красивая только на входе.' ),
-		array( 'Как часто обновляется?', 'Раз в сутки страница банка открывается заново. Если цифру нельзя прочитать однозначно, остаётся прежняя, а тариф помечается как требующий проверки.' ),
+		array( 'Как часто обновляется?', 'Раз в сутки страница банка открывается заново. Если цифру нельзя прочитать однозначно, остаётся прежняя, а на карточке появляется пометка «Тариф уточняется».' ),
 		array( 'Это оферта?', 'Нет. Перед открытием счёта сверьте тариф у банка.' ),
 	);
 }
@@ -512,6 +569,23 @@ function krv_rko_admin_page(): void {
 	$log    = get_option( 'krv_rko_log', array() );
 	$flag   = isset( $_GET['krv'] ) ? sanitize_key( (string) $_GET['krv'] ) : '';
 	echo '<div class="wrap"><h1>Тарифы РКО</h1>';
+	$mail_failed = false;
+	if ( is_array( $log ) ) {
+		foreach ( $log as $line ) {
+			if ( ! is_array( $line ) ) {
+				continue;
+			}
+			$message = (string) ( $line['message'] ?? '' );
+			if ( strpos( $message, 'Письмо ушло' ) !== false ) {
+				$mail_failed = false;
+			} elseif ( strpos( $message, 'Письмо' ) !== false && ( $line['level'] ?? '' ) === 'error' ) {
+				$mail_failed = true;
+			}
+		}
+	}
+	if ( $mail_failed ) {
+		echo '<div class="notice notice-warning"><p>Письмо о сверке тарифов не ушло: wp_mail не смог отправить почту. На сервере нет sendmail. Чтобы письма доходили, нужен почтовый транспорт, SMTP или системный sendmail. Почту я не ставил. Запись есть в журнале ниже.</p></div>';
+	}
 	if ( $flag === 'saved' ) {
 		echo '<div class="updated"><p>Сохранил.</p></div>';
 	} elseif ( $flag === 'bad' ) {
