@@ -346,7 +346,7 @@ add_filter(
 			return $headers;
 		}
 		$items = array(
-			'<https://krivoshein.site/sitemap.xml>; rel="sitemap"',
+			'<https://krivoshein.site/wp-sitemap.xml>; rel="sitemap"',
 			'<https://krivoshein.site/llms.txt>; rel="describedby"; type="text/plain"',
 			'<https://krivoshein.site/ai.txt>; rel="describedby"; type="text/plain"',
 			'<https://krivoshein.site/en/llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt (en)"',

@@ -24,7 +24,7 @@ Disallow: /docs/
 Disallow: /rag-demo.static-bak/
 Disallow: /login-customizer/
 
-Sitemap: https://krivoshein.site/sitemap.xml
+Sitemap: https://krivoshein.site/wp-sitemap.xml
 
 # Для AI-агентов (рекомендуемый порядок)
 # 1. https://krivoshein.site/ai.txt
@@ -36,7 +36,7 @@ Sitemap: https://krivoshein.site/sitemap.xml
 # 7. https://krivoshein.site/openapi.json
 # 8. https://krivoshein.site/.well-known/api-catalog
 # 9. https://krivoshein.site/.well-known/agent.json
-# 10. https://krivoshein.site/sitemap.xml
+# 10. https://krivoshein.site/wp-sitemap.xml
 # 11. https://krivoshein.site/feed/
 # 12. https://krivoshein.site/feed/drslon-pulse-feed/
 # 13. https://krivoshein.site/wp-json/
