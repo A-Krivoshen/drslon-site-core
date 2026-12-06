@@ -71,7 +71,7 @@
 ### VPS / серверы
 - Настройка VPS — от **10 000 ₽** (Linux, Nginx, PHP, Docker, SSL, файрвол, бэкапы)
 - Стоимость самого VPS — отдельно у провайдера
-- 6 провайдеров: 1) FirstVDS 2) SpaceWeb 3) Beget 4) CLO 5) Selectel VPC (https://selectel.ru/services/cloud/vpc/?ref_code=2c6445c777) 6) Yandex Cloud
+- 6 провайдеров: 1) FirstVDS 2) SpaceWeb 3) Beget 4) CLO 5) Selectel VPC (https://selectel.ru/services/cloud/vpc/) 6) Yandex Cloud
 - Windows Server: FirstVDS, SpaceWeb, Selectel, Yandex Cloud, UltraVDS (удобно под 1С/RDP) — не только UltraVDS
 - Для MAX/Telegram-ботов обычно достаточно Linux VPS
 - Подробнее: https://vps.krivoshein.site

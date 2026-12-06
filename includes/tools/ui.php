@@ -315,7 +315,7 @@ function krv_rko_calc_shortcode(): string {
 			<span class="krv-rko__mark" style="background:#c4122f;color:#fff">А</span>
 			<div>
 				<h3>Альфа-Банк</h3>
-				<a class="krv-rko__open" href="<?php echo esc_url( $alfa_url ); ?>" rel="nofollow sponsored noopener" target="_blank"><?php echo esc_html( $alfa_name ); ?></a>
+				<a class="krv-rko__open" href="<?php echo esc_url( $alfa_url ); ?>" rel="noopener" target="_blank"><?php echo esc_html( $alfa_name ); ?></a>
 			</div>
 		</article>
 		<p class="krv-tools__note">Перед открытием счёта сверьте тариф у банка. Как устроен порог на практике: <a href="https://krivoshein.site/sberbiznes-praym-s-1-oktyabrya-0-tolko-pri-postupleniyah-vyshe-50-tysyach/">СберБизнес Прайм и порог 50 000 ₽</a>. <a href="https://krivoshein.site/alfa-bank-schet-ip/">Подробнее</a>.</p>
