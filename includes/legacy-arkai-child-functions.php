@@ -590,7 +590,17 @@ add_action( 'wp_footer', function () {
 		}
 
 		function hasFill() {
-			return !!el.querySelector('iframe');
+			if (el.querySelector('iframe, a[href], img, picture, video')) return true;
+			var nodes = el.querySelectorAll('*');
+			for (var i = 0; i < nodes.length; i++) {
+				var root = nodes[i].shadowRoot;
+				if (!root) continue;
+				if (root.querySelector('iframe, a[href], img, picture, video')) return true;
+				if ((root.textContent || '').trim().length > 0) return true;
+			}
+			// Native RSYa widgets use closed shadow DOM, not an iframe.
+			// Treating "no iframe" as empty wiped a visible block at 9s and hid it at 12s.
+			return !!el.querySelector('[class*="csr-"], [data-n-a], [class*="ya-tr"]');
 		}
 
 		function hideWrap() {
