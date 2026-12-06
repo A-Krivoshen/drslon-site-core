@@ -169,10 +169,6 @@ function krv_acf_page_editor_hints(): array {
 			'label' => 'Витрина сервисов',
 			'slug'  => 'krv-services-showcase',
 		),
-		9584 => array(
-			'label' => 'Партнёры',
-			'slug'  => 'krv-partners',
-		),
 		9772 => array(
 			'label' => 'Прайс-лист',
 			'slug'  => 'krv-price-list',
@@ -276,7 +272,6 @@ add_action(
 			'krv-services-landing'  => 'главная (Обо мне)',
 			'krv-services-showcase' => 'страница Сервисы',
 			'krv-service-pages'     => 'инструменты (DNS, speed test и др.)',
-			'krv-partners'          => 'страница Партнёры',
 			'krv-price-list'        => 'страница Прайс-лист',
 		);
 

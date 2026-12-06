@@ -289,10 +289,6 @@ if ( function_exists( 'tsf' ) ) {
 				return 'Клиент: ' . get_the_title( $id ) . $paged_suffix;
 			}
 
-			if ( $pt === 'partner' ) {
-				return 'Партнёр: ' . get_the_title( $id ) . $paged_suffix;
-			}
-
 			return get_the_title( $id ) . $paged_suffix;
 		}
 
@@ -410,10 +406,6 @@ if ( function_exists( 'tsf' ) ) {
 				$ex = krv_tsf_clean_text( $ex );
 			}
 
-			if ( $ex === '' && $pt === 'partner' ) {
-				$ex = krv_tsf_clean_text( get_post_meta( $id, 'partner_description', true ) );
-			}
-
 			if ( $ex === '' ) {
 				$ex = krv_tsf_clean_text( $post->post_content );
 			}
@@ -497,16 +489,6 @@ if ( function_exists( 'tsf' ) ) {
 		}
 
 		if ( 'post_tag' === $taxonomy ) {
-			$meta['noindex'] = 'noindex';
-		}
-
-		// Thin affiliate cards: index only the hub page /partnery/, not each partner CPT URL.
-		if ( 'partner' === $post_type ) {
-			$meta['noindex'] = 'noindex';
-		}
-
-		// Empty/utility tax archives for partners - avoid thin category pages in SERP.
-		if ( 'partner_category' === $taxonomy ) {
 			$meta['noindex'] = 'noindex';
 		}
 
@@ -835,5 +817,4 @@ require_once $krv_core_dir . '/acf-fields.php';
 require_once $krv_core_dir . '/related-posts-metabox.php';
 // [krv_services_landing] — includes/shortcodes/services-landing.php (loaded from drslon-site-core.php).
 require_once $krv_core_dir . '/shortcodes/clients-grid.php';
-require_once $krv_core_dir . '/shortcodes/partners-grid.php';
 require_once $krv_core_dir . '/shortcodes/services-pages-showcase.php';

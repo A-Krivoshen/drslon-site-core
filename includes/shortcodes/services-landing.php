@@ -1444,10 +1444,6 @@ function krv_services_landing_render( string $locale = 'ru' ): string {
 						The full list is in
 						<a href="<?php echo esc_url( home_url( '/en/price/' ) ); ?>">the price list</a>.
 					</p>
-					<p class="krv-landing-services-crosslink">
-						Need hosting, a VPS or a payment provider?
-						<a href="<?php echo esc_url( home_url( '/partnery/' ) ); ?>">Partners and services I use</a>
-					</p>
 					<?php else : ?>
 					<p class="krv-landing-services-note">
 						Также: домены, CDN, SSL, Docker, миграции и точечный SEO
@@ -1455,10 +1451,6 @@ function krv_services_landing_render( string $locale = 'ru' ): string {
 						обычно внутри WordPress&nbsp;/&nbsp;VPS&#8209;проекта.<br>
 						Полный список цен в
 						<a href="<?php echo esc_url( home_url( '/ceny/' ) ); ?>">прайс&#8209;листе</a>.
-					</p>
-					<p class="krv-landing-services-crosslink">
-						Нужен хостинг, VPS или платёжка?
-						<a href="<?php echo esc_url( home_url( '/partnery/' ) ); ?>">Партнёры и сервисы, которыми пользуюсь</a>
 					</p>
 					<?php endif; ?>
 				<?php endif; ?>
@@ -1520,7 +1512,6 @@ function krv_services_landing_render( string $locale = 'ru' ): string {
 		<?php echo krv_contact_talk_markup( true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<nav class="krv-landing-next" aria-label="Next on the site">
 			<span class="krv-landing-next-label">Next:</span>
-			<a href="<?php echo esc_url( home_url( '/partnery/' ) ); ?>">Partners</a>
 			<a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">Blog</a>
 			<a href="<?php echo esc_url( home_url( '/en/services/' ) ); ?>">Tools</a>
 			<a href="<?php echo esc_url( home_url( '/en/contacts/' ) ); ?>">Contacts</a>
@@ -1529,7 +1520,6 @@ function krv_services_landing_render( string $locale = 'ru' ): string {
 		<?php echo krv_contact_talk_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<nav class="krv-landing-next" aria-label="Дальше по сайту">
 			<span class="krv-landing-next-label">Дальше:</span>
-			<a href="<?php echo esc_url( home_url( '/partnery/' ) ); ?>">Партнёры</a>
 			<a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">Блог</a>
 			<a href="<?php echo esc_url( home_url( '/servisy/' ) ); ?>">Сервисы</a>
 			<a href="<?php echo esc_url( home_url( '/contacts/' ) ); ?>">Контакты</a>

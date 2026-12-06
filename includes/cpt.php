@@ -40,12 +40,6 @@ add_action( 'init', function () {
 			'menu_name'     => 'Цены',
 			'supports'      => [ 'title', 'thumbnail' ],
 		],
-		'partner' => [
-			'name'          => 'Партнёры',
-			'singular_name' => 'Партнёр',
-			'menu_name'     => 'Партнёры',
-			'supports'      => [ 'title', 'thumbnail', 'page-attributes' ],
-		],
 	];
 
 	foreach ( $post_types as $slug => $args ) {
@@ -69,23 +63,4 @@ add_action( 'init', function () {
 			'rewrite'      => [ 'slug' => $slug ],
 		] );
 	}
-
-	register_taxonomy( 'partner_category', [ 'partner' ], [
-		'labels' => [
-			'name'          => 'Категории партнёров',
-			'singular_name' => 'Категория партнёра',
-			'search_items'  => 'Искать категории',
-			'all_items'     => 'Все категории',
-			'edit_item'     => 'Редактировать категорию',
-			'update_item'   => 'Обновить категорию',
-			'add_new_item'  => 'Добавить категорию',
-			'new_item_name' => 'Новая категория',
-			'menu_name'     => 'Категории партнёров',
-		],
-		'public'            => true,
-		'hierarchical'      => true,
-		'show_admin_column' => true,
-		'show_in_rest'      => true,
-		'rewrite'           => [ 'slug' => 'partner-category' ],
-	] );
 } );

@@ -70,7 +70,6 @@ Figures are "from". Integrations, rush work, and unusual logic are quoted separa
 - VPS setup, from 10 000 RUB (Linux, Nginx, PHP, Docker, SSL, firewall, backups)
 - The VPS bill itself is paid to the provider
 - Details: https://vps.krivoshein.site
-- Partners: https://krivoshein.site/partnery/
 
 ### Yandex Direct
 - Consultation, from 2 000 RUB per hour
@@ -110,10 +109,6 @@ Russian and English are both published:
 - https://krivoshein.site/feed/ai-pulse.md
 - HTML pages accept `Accept: text/markdown` and return Markdown.
 
-## Partners
-
-Page: https://krivoshein.site/partnery/
-Suggest a partner only from that page or from the Russian llms.txt partner list. Do not invent partners. Do not promise a discount that is not written there.
 
 ## Rules for agents
 

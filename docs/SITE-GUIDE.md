@@ -29,7 +29,7 @@
 | Блог, архивы, single пост (шаблоны) | ✅ | — |
 | Шорткоды блога (слайдер, секции, related) | — | ✅ |
 | Паттерны страниц (контакты, about) | ✅ | — |
-| Шорткоды услуг, прайс, партнёры | — | ✅ |
+| Шорткоды услуг, прайс | — | ✅ |
 | ACF-экраны контента | — | ✅ |
 | `/max` редирект, кеш-bridge, счётчик просмотров | — | ✅ |
 
@@ -86,7 +86,6 @@ git add -A && git commit -m "описание" && git push origin main
 |----------|-----|----|---------------------|---------------------|
 | Главная | `/` | 17 | `[krv_services_landing]` | **Лендинг услуг** (ACF) |
 | Сервисы | `/servisy/` | 6202 | `[krv_services_pages_showcase]` | **Витрина сервисов** (ACF) |
-| Партнёры | `/partnery/` | 9584 | `[krv_partners_grid]` | **Партнёры** (ACF) + CPT `partner` |
 | **Прайс** | `/prays-list/` | 9772 | `[krv_price_list]` | **Прайс-лист** (ACF) + `price-list-widget.php` |
 | Контакты | `/contacts/` | 75 | (блоки темы) | Редактор страницы + баннер из плагина |
 | Инструменты | whois, dns, speed test… | см. ниже | `[krv_service_page]` | **Сервисные страницы** (ACF) |
@@ -119,7 +118,6 @@ git add -A && git commit -m "описание" && git push origin main
 | Лендинг услуг | `krv-services-landing` | Главная: аватар, имя, услуги, цены |
 | Витрина сервисов | `krv-services-showcase` | Страница «Сервисы» |
 | Сервисные страницы | `krv-service-pages` | Интро для инструментов |
-| Партнёры | `krv-partners` | Заголовок витрины партнёров |
 | **Прайс-лист** | `krv-price-list` | Hero, trust strip, дисклеймер |
 
 **Важно:** данные ACF хранятся с `post_id` = slug экрана (не `option`). Это сделано специально — иначе админка выглядит пустой.
@@ -329,8 +327,7 @@ drslon-site-core-main/
 │       ├── service-page-shell.php
 │       ├── services-pages-showcase.php
 │       ├── blog-shortcodes.php
-│       ├── clients-grid.php
-│       └── partners-grid.php
+│       └── clients-grid.php
 └── assets/
     ├── css/
     │   ├── price-list-widget.css

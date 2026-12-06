@@ -41,10 +41,6 @@ add_action(
 				'file'      => 'assets/css/clients-grid.css',
 				'shortcode' => [ 'krv_clients_grid' ],
 			],
-			'drslon-partners-grid'     => [
-				'file'      => 'assets/css/partners-grid.css',
-				'shortcode' => [ 'krv_partners_grid' ],
-			],
 			'drslon-services-showcase' => [
 				'file'      => 'assets/css/services-showcase.css',
 				'shortcode' => [ 'krv_services_pages_showcase', 'krv_en_services' ],
@@ -87,7 +83,6 @@ add_action(
 		$assets = [
 			'drslon-services-landing'     => [ 'type' => 'style' ],
 			'drslon-clients-grid'         => [ 'type' => 'style' ],
-			'drslon-partners-grid'        => [ 'type' => 'style' ],
 			'drslon-services-showcase'    => [ 'type' => 'style' ],
 			'drslon-price-list-widget'    => [ 'type' => 'style' ],
 			'drslon-price-list-widget-js' => [ 'type' => 'script' ],

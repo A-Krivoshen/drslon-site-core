@@ -42,7 +42,6 @@ old patch onto an unknown release.
 - `includes/cpt.php` — CPT registrations (client, project, usluga, price, partner)
 - `includes/acf-fields.php` — ACF options pages and local field groups
 - `includes/shortcodes/clients-grid.php` — `[krv_clients_grid]`
-- `includes/shortcodes/partners-grid.php` — `[krv_partners_grid]`
 - `includes/shortcodes/services-pages-showcase.php` — `[krv_services_pages_showcase]`
 - `includes/shortcodes/services-landing.php` — `[krv_services_landing]`
 - `includes/price-list-acf.php` — ACF options, canonical defaults and safe v2 migration for `/prays-list/`

@@ -76,7 +76,7 @@ require_once DRSLON_SITE_CORE_DIR . 'includes/tools/load.php';
  * Temporary legacy bridge.
  *
  * The old arkai-child theme stored site logic inside functions.php:
- * CPT, ACF local groups, partners, service showcase and shortcodes.
+ * CPT, ACF local groups, service showcase and shortcodes.
  * We load it only when arkai-child is NOT the active theme.
  *
  * Runs on after_setup_theme: by that time the theme's functions.php is

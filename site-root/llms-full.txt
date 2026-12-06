@@ -110,7 +110,6 @@ Linux, Nginx, PHP, Docker, SSL, файрвол, бэкапы. Тариф VPS —
 - Прайс: https://krivoshein.site/ceny/
 - Консультации: https://krivoshein.site/konsultatsii/
 - Резюме: https://krivoshein.site/resume/
-- Партнёры: https://krivoshein.site/partnery/
 - Сервисы: https://krivoshein.site/servisy/
 - Контакты: https://krivoshein.site/contacts/
 - Оферта: https://krivoshein.site/oferta/

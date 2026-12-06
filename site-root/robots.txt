@@ -10,7 +10,6 @@ Allow: /agents.md
 Allow: /agents.txt
 Allow: /agents.json
 Allow: /auth.md
-Allow: /partners-for-agents.md
 Allow: /.well-known/oauth-protected-resource
 Allow: /.well-known/oauth-authorization-server
 Allow: /openapi.json
