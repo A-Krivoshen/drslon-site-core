@@ -27,7 +27,7 @@
 - OpenAPI: https://krivoshein.site/openapi.json
 - API catalog: https://krivoshein.site/.well-known/api-catalog
 - agent.json: https://krivoshein.site/.well-known/agent.json
-- Pulse (RSS): https://krivoshein.site/feed/drslon-pulse-feed/
+- Pulse (RSS): https://krivoshein.site/feed/ai-pulse-rss/
 - Pulse (Markdown): https://krivoshein.site/feed/ai-pulse.md
 
 ## Contacts

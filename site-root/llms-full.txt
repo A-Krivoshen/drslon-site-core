@@ -163,7 +163,7 @@ Linux, Nginx, PHP, Docker, SSL, файрвол, бэкапы. Тариф VPS —
 - humans.txt — https://krivoshein.site/humans.txt
 - robots.txt — https://krivoshein.site/robots.txt
 - sitemap.xml — https://krivoshein.site/sitemap.xml
-- Pulse Feed — https://krivoshein.site/feed/drslon-pulse-feed/
+- Pulse Feed — https://krivoshein.site/feed/ai-pulse-rss/
 - REST root — https://krivoshein.site/wp-json/
 - posts — https://krivoshein.site/wp-json/wp/v2/posts
 - pages — https://krivoshein.site/wp-json/wp/v2/pages

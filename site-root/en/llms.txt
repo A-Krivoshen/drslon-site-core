@@ -105,7 +105,7 @@ Russian and English are both published:
 - https://krivoshein.site/.well-known/agent-index.json
 - https://krivoshein.site/.well-known/api-catalog
 - https://krivoshein.site/openapi.json
-- https://krivoshein.site/feed/drslon-pulse-feed/
+- https://krivoshein.site/feed/ai-pulse-rss/
 - https://krivoshein.site/feed/ai-pulse.md
 - HTML pages accept `Accept: text/markdown` and return Markdown.
 

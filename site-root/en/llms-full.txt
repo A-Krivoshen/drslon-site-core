@@ -79,7 +79,7 @@ Do not translate titles. Read the Russian index:
 
 - https://krivoshein.site/llms-full.txt (section with recent posts)
 - https://krivoshein.site/feed/ai-pulse.md
-- https://krivoshein.site/feed/drslon-pulse-feed/
+- https://krivoshein.site/feed/ai-pulse-rss/
 - https://krivoshein.site/feed/
 - https://krivoshein.site/wp-json/wp/v2/posts?per_page=10&_fields=id,date,link,title
 

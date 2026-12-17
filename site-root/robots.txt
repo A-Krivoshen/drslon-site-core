@@ -37,5 +37,5 @@ Sitemap: https://krivoshein.site/wp-sitemap.xml
 # 9. https://krivoshein.site/.well-known/agent.json
 # 10. https://krivoshein.site/wp-sitemap.xml
 # 11. https://krivoshein.site/feed/
-# 12. https://krivoshein.site/feed/drslon-pulse-feed/
+# 12. https://krivoshein.site/feed/ai-pulse-rss/
 # 13. https://krivoshein.site/wp-json/

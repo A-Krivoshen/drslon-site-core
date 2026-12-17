@@ -46,7 +46,7 @@ The same documents exist in Russian at /ai.txt, /llms.txt, /llms-full.txt, and /
 | API catalog | /.well-known/api-catalog | linkset+json |
 | Agent card | /.well-known/agent.json | JSON |
 | Agent index | /.well-known/agent-index.json | JSON |
-| Pulse RSS | /feed/drslon-pulse-feed/ | RSS |
+| Pulse RSS | /feed/ai-pulse-rss/ | RSS |
 | Pulse Markdown | /feed/ai-pulse.md | Markdown |
 | Sitemap | /wp-sitemap.xml | XML |
 

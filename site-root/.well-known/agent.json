@@ -47,7 +47,7 @@
     "posts": "https://krivoshein.site/wp-json/wp/v2/posts",
     "pages": "https://krivoshein.site/wp-json/wp/v2/pages",
     "search": "https://krivoshein.site/wp-json/wp/v2/search",
-    "pulseFeed": "https://krivoshein.site/feed/drslon-pulse-feed/"
+    "pulseFeed": "https://krivoshein.site/feed/ai-pulse-rss/"
   },
   "contactChannels": [
     {

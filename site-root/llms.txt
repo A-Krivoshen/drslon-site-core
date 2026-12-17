@@ -161,7 +161,7 @@ WordPress, разработка и поддержка сайтов, Linux, DevOp
 3. **agents.md** — как агенту работать с сайтом: https://krivoshein.site/agents.md
 4. **agents.txt / agents.json** — объявление возможностей (без MCP и оплат): https://krivoshein.site/agents.txt · https://krivoshein.site/agents.json
 5. **Sitemap** — полный список URL: https://krivoshein.site/sitemap.xml
-6. **RSS** — https://krivoshein.site/feed/ · Pulse: https://krivoshein.site/feed/drslon-pulse-feed/
+6. **RSS** — https://krivoshein.site/feed/ · Pulse: https://krivoshein.site/feed/ai-pulse-rss/
 7. **WordPress REST API** — https://krivoshein.site/wp-json/
    - Посты: https://krivoshein.site/wp-json/wp/v2/posts
    - Страницы: https://krivoshein.site/wp-json/wp/v2/pages

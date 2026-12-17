@@ -178,7 +178,7 @@
         }
       }
     },
-    "/feed/drslon-pulse-feed/": {
+    "/feed/ai-pulse-rss/": {
       "get": {
         "tags": ["feeds"],
         "summary": "Dr.Slon Pulse RSS feed of recent publications",

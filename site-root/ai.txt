@@ -51,7 +51,7 @@
 - Посты: https://krivoshein.site/wp-json/wp/v2/posts
 - Поиск: https://krivoshein.site/wp-json/wp/v2/search?search=
 - RSS: https://krivoshein.site/feed/
-- Pulse Feed: https://krivoshein.site/feed/drslon-pulse-feed/
+- Pulse Feed: https://krivoshein.site/feed/ai-pulse-rss/
 
 ## Связанные проекты
 

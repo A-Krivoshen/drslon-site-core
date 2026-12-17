@@ -45,7 +45,7 @@ English: https://krivoshein.site/en/agents.md
 | OpenAPI | `/openapi.json` | JSON |
 | API Catalog | `/.well-known/api-catalog` | linkset+json |
 | Agent card | `/.well-known/agent.json` | JSON |
-| Pulse RSS | `/feed/drslon-pulse-feed/` | RSS |
+| Pulse RSS | `/feed/ai-pulse-rss/` | RSS |
 | Sitemap | `/sitemap.xml` | XML |
 
 Параметры REST WordPress: `_fields=id,date,title,link,excerpt` — укорачивает ответ.

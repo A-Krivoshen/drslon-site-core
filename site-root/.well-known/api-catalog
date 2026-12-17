@@ -64,7 +64,7 @@
           "description": "XML sitemap with public pages and posts"
         },
         {
-          "href": "https://krivoshein.site/feed/drslon-pulse-feed/",
+          "href": "https://krivoshein.site/feed/ai-pulse-rss/",
           "type": "application/rss+xml",
           "title": "Dr.Slon Pulse Feed",
           "description": "RSS feed with recent publications"

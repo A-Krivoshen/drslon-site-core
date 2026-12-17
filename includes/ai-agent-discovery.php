@@ -83,7 +83,7 @@ function drslon_ai_agent_head_links() {
 		),
 		array(
 			'rel'  => 'alternate',
-			'href' => $base . '/feed/drslon-pulse-feed/',
+			'href' => $base . '/feed/ai-pulse-rss/',
 			'type' => 'application/rss+xml',
 			'title'=> 'Dr.Slon Pulse Feed',
 		),
