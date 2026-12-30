@@ -1458,10 +1458,6 @@ function krv_services_landing_render( string $locale = 'ru' ): string {
 		</div>
 
 		<div class="krv-services-landing-section">
-			<?php echo do_shortcode( '[krv_clients_grid]' ); ?>
-		</div>
-
-		<div class="krv-services-landing-section">
 			<div class="krv-landing-pricing">
 				<h2 class="krv-landing-pricing-title"><?php echo esc_html( (string) $data['pricing_title'] ); ?></h2>
 
