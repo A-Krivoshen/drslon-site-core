@@ -130,14 +130,13 @@ Linux, Nginx, PHP, Docker, SSL, файрвол, бэкапы. Тариф VPS —
 - Конвертер Punycode — https://krivoshein.site/konverter-punycode-dlya-domena/
 - Информация о домене — https://krivoshein.site/informatsiya-o-domene/
 
-Экосистема утилит: https://cybertools.cc · https://domaintools.site
+Экосистема утилит: https://domaintools.site
 
 ---
 
 ## 5. Связанные проекты
 
 - domaintools.site — домены и DNS
-- cybertools.cc — 300+ бесплатных онлайн-инструментов
 - bots.krivoshein.site — боты MAX
 - vps.krivoshein.site — VPS
 - direct.krivoshein.site — Яндекс.Директ

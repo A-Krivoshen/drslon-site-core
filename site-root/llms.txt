@@ -125,7 +125,6 @@
 
 - [flask.krivoshein.site](https://flask.krivoshein.site) — сайт на Flask · [llms](https://flask.krivoshein.site/llms.txt)
 - [domaintools.site](https://domaintools.site) — проверка доменов и DNS · [llms](https://domaintools.site/llms.txt)
-- [cybertools.cc](https://cybertools.cc) — **300+** бесплатных онлайн-инструментов · [llms](https://cybertools.cc/llms.txt) · [full](https://cybertools.cc/llms-full.txt)
 - [wordpress.krivoshein.site](https://wordpress.krivoshein.site) — поддержка WordPress · [llms](https://wordpress.krivoshein.site/llms.txt)
 - [vps.krivoshein.site](https://vps.krivoshein.site) — VPS / Linux / Nginx / Docker · [llms](https://vps.krivoshein.site/llms.txt)
 - [bots.krivoshein.site](https://bots.krivoshein.site) — боты для MAX · [llms](https://bots.krivoshein.site/llms.txt)

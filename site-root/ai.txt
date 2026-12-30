@@ -56,7 +56,6 @@
 ## Связанные проекты
 
 - https://domaintools.site — домены и DNS
-- https://cybertools.cc — 300+ бесплатных онлайн-инструментов
 - https://bots.krivoshein.site — боты MAX
 - https://vps.krivoshein.site — VPS
 - https://direct.krivoshein.site — Директ
