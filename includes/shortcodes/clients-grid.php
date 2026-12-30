@@ -324,7 +324,9 @@ add_action(
 add_action(
 	'wp_footer',
 	function () {
-		if ( is_admin() || ! krv_page_has_ui_shortcode( [ 'krv_clients_grid', 'krv_services_landing', 'krv_en_home' ] ) ) {
+		// The homepage shortcodes no longer render the grid. Print the shuffle
+		// only where [krv_clients_grid] itself is on the page.
+		if ( is_admin() || ! function_exists( 'krv_page_resolves_shortcode' ) || ! krv_page_resolves_shortcode( 'krv_clients_grid' ) ) {
 			return;
 		}
 		?>
